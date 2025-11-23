@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toolizy - Professional Image Compressor and Converter by Dr.Adam. Compress and convert images directly in your browser with privacy protection.">
+    <meta name="keywords" content="image compressor, image converter, compress images, convert images, PNG to JPG, image optimization">
+    <meta name="author" content="Dr.Adam">
+    <title>Toolizy - Image Compressor & Converter by Dr.Adam</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🖼️</span>
+                    <span class="logo-text">Toolizy</span>
+                    <span class="logo-subtitle" data-i18n="byDrAdam">by Dr.Adam</span>
+                </div>
+                
+                <nav class="nav">
+                    <div class="nav-controls">
+                        <!-- Language Toggle -->
+                        <button class="btn-icon" id="languageToggle" aria-label="Toggle Language">
+                            <span class="lang-label">EN</span>
+                        </button>
+                        
+                        <!-- Dark Mode Toggle -->
+                        <button class="btn-icon" id="themeToggle" aria-label="Toggle Dark Mode">
+                            <span class="theme-icon">🌙</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1 class="hero-title" data-i18n="heroTitle">Professional Image Tools</h1>
+                <p class="hero-subtitle" data-i18n="heroSubtitle">Compress and convert images instantly in your browser</p>
+                
+                <!-- Privacy Badge -->
+                <div class="privacy-badge">
+                    <span class="badge-icon">🔒</span>
+                    <span class="badge-text" data-i18n="privacyMessage">Your privacy matters. All processing happens locally - your images never leave your device.</span>
+                </div>
+            </section>
+
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="compressor" data-i18n="tabCompress">Image Compressor</button>
+                <button class="tab-btn" data-tab="converter" data-i18n="tabConvert">Image Converter</button>
+            </div>
+
+            <!-- Compressor Section -->
+            <section id="compressor" class="tab-content active">
+                <div class="tool-card">
+                    <h2 class="section-title" data-i18n="compressorTitle">Compress Your Images</h2>
+                    <p class="section-description" data-i18n="compressorDesc">Reduce image size while maintaining quality. Supports JPG, PNG, and WEBP formats.</p>
+                    
+                    <!-- Upload Zone -->
+                    <div class="upload-zone" id="compressorUploadZone">
+                        <input type="file" id="compressorInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">📤</div>
+                            <h3 class="upload-title" data-i18n="uploadTitle">Drop images here or click to browse</h3>
+                            <p class="upload-subtitle" data-i18n="uploadSubtitle">Supports: JPG, PNG, WEBP (Max 50MB per file)</p>
+                        </div>
+                    </div>
+
+                    <!-- Control Panel -->
+                    <div class="control-panel" id="compressorControls" style="display: none;">
+                        <div class="control-group">
+                            <label class="control-label" data-i18n="qualityLabel">Quality</label>
+                            <div class="slider-container">
+                                <input type="range" id="qualitySlider" class="slider" min="10" max="100" value="80">
+                                <div class="slider-value">
+                                    <span id="qualityValue">80</span>%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="size-display">
+                            <div class="size-item">
+                                <span class="size-label" data-i18n="originalSize">Original Size:</span>
+                                <span class="size-value" id="originalSize">--</span>
+                            </div>
+                            <div class="size-arrow">→</div>
+                            <div class="size-item">
+                                <span class="size-label" data-i18n="compressedSize">Compressed Size:</span>
+                                <span class="size-value compressed" id="compressedSize">--</span>
+                            </div>
+                            <div class="size-savings" id="savingsPercent">--</div>
+                        </div>
+
+                        <div class="control-actions">
+                            <button class="btn btn-secondary" id="resetCompressor" data-i18n="btnReset">Reset</button>
+                            <button class="btn btn-primary" id="downloadAllCompressed" data-i18n="btnDownloadAll">Download All as ZIP</button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Area -->
+                    <div class="preview-area" id="compressorPreview"></div>
+                </div>
+            </section>
+
+            <!-- Converter Section -->
+            <section id="converter" class="tab-content">
+                <div class="tool-card">
+                    <h2 class="section-title" data-i18n="converterTitle">Convert Image Formats</h2>
+                    <p class="section-description" data-i18n="converterDesc">Convert images between PNG, JPG, WEBP, GIF, BMP, and more formats.</p>
+                    
+                    <!-- Upload Zone -->
+                    <div class="upload-zone" id="converterUploadZone">
+                        <input type="file" id="converterInput" accept="image/*" multiple hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">🔄</div>
+                            <h3 class="upload-title" data-i18n="uploadTitleConverter">Drop images here or click to browse</h3>
+                            <p class="upload-subtitle" data-i18n="uploadSubtitleConverter">Supports all major image formats</p>
+                        </div>
+                    </div>
+
+                    <!-- Control Panel -->
+                    <div class="control-panel" id="converterControls" style="display: none;">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label class="control-label" data-i18n="targetFormat">Target Format</label>
+                                <select id="targetFormat" class="format-select">
+                                    <option value="png">PNG</option>
+                                    <option value="jpeg">JPG</option>
+                                    <option value="webp">WEBP</option>
+                                    <option value="gif">GIF</option>
+                                    <option value="bmp">BMP</option>
+                                    <option value="ico">ICO</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label class="control-label" data-i18n="convertQuality">Quality (for JPG/WEBP)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="convertQualitySlider" class="slider" min="10" max="100" value="90">
+                                    <div class="slider-value">
+                                        <span id="convertQualityValue">90</span>%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label" data-i18n="backgroundColor">Background Color (for PNG→JPG)</label>
+                            <div class="color-picker-group">
+                                <input type="color" id="bgColorPicker" value="#ffffff">
+                                <span class="color-label">#FFFFFF</span>
+                            </div>
+                        </div>
+
+                        <div class="control-actions">
+                            <button class="btn btn-secondary" id="resetConverter" data-i18n="btnReset">Reset</button>
+                            <button class="btn btn-primary" id="convertAllBtn" data-i18n="btnConvertAll">Convert All</button>
+                            <button class="btn btn-primary" id="downloadAllConverted" data-i18n="btnDownloadAll" style="display: none;">Download All as ZIP</button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Area -->
+                    <div class="preview-area" id="converterPreview"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-brand">
+                    <span class="brand-name">Toolizy</span>
+                    <span class="brand-author" data-i18n="createdBy">Created by Dr.Adam</span>
+                </p>
+                <p class="footer-links">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <span>GitHub</span>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p class="loading-text" data-i18n="processing">Processing...</p>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/compressor.js"></script>
+    <script src="js/converter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

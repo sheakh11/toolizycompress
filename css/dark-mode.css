@@ -1,0 +1,65 @@
+/* ===================================
+   Dark Mode Styles
+   =================================== */
+
+body.dark-mode {
+    /* Background Colors */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+
+    /* Text Colors */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+
+    /* Border Colors */
+    --border-color: #334155;
+    --border-hover: #475569;
+
+    /* Glass Effect Colors */
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(148, 163, 184, 0.1);
+
+    /* Update body background */
+    background: var(--bg-primary);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(118, 75, 162, 0.15) 0px, transparent 50%);
+}
+
+/* Upload Zone Dark Mode */
+body.dark-mode .upload-zone {
+    background: var(--bg-tertiary);
+}
+
+body.dark-mode .upload-zone:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+/* Slider Dark Mode */
+body.dark-mode .slider {
+    background: var(--bg-tertiary);
+}
+
+/* Select Dark Mode */
+body.dark-mode .format-select {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+/* Toast Dark Mode */
+body.dark-mode .toast {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Preview Cards Dark Mode */
+body.dark-mode .preview-card {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .preview-image-container {
+    background: var(--bg-primary);
+}

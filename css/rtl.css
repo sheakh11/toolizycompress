@@ -1,0 +1,116 @@
+/* ===================================
+   RTL (Right-to-Left) Support
+   For Arabic Language
+   =================================== */
+
+body.rtl {
+    direction: rtl;
+}
+
+/* Header */
+body.rtl .header-content {
+    flex-direction: row-reverse;
+}
+
+body.rtl .logo {
+    flex-direction: row-reverse;
+}
+
+body.rtl .nav-controls {
+    flex-direction: row-reverse;
+}
+
+/* Control Panel */
+body.rtl .control-row {
+    direction: rtl;
+}
+
+body.rtl .slider-container {
+    flex-direction: row-reverse;
+}
+
+body.rtl .color-picker-group {
+    flex-direction: row-reverse;
+}
+
+body.rtl .control-actions {
+    flex-direction: row-reverse;
+}
+
+/* Size Display */
+body.rtl .size-display {
+    flex-direction: row-reverse;
+}
+
+body.rtl .size-arrow {
+    transform: scaleX(-1);
+}
+
+/* Preview Cards */
+body.rtl .preview-actions {
+    flex-direction: row-reverse;
+}
+
+/* Footer */
+body.rtl .footer-content {
+    flex-direction: row-reverse;
+}
+
+body.rtl .footer-links {
+    flex-direction: row-reverse;
+}
+
+body.rtl .brand-author {
+    margin-left: 0;
+    margin-right: var(--space-2);
+}
+
+/* Toast */
+body.rtl .toast {
+    border-left: none;
+    border-right: 4px solid var(--info);
+}
+
+body.rtl .toast.success {
+    border-left: none;
+    border-right-color: var(--success);
+}
+
+body.rtl .toast.error {
+    border-left: none;
+    border-right-color: var(--error);
+}
+
+body.rtl .toast.warning {
+    border-left: none;
+    border-right-color: var(--warning);
+}
+
+body.rtl .toast-container {
+    right: auto;
+    left: var(--space-6);
+}
+
+@keyframes slideInRTL {
+    from {
+        transform: translateX(-400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+body.rtl .toast {
+    animation: slideInRTL 0.3s ease-out;
+}
+
+/* Mobile RTL */
+@media (max-width: 768px) {
+    body.rtl .toast-container {
+        left: var(--space-4);
+        right: auto;
+    }
+}
